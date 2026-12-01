@@ -45,6 +45,18 @@ To upgrade software:
     brew upgrade    # upgrade all software installed with Homebrew
     brew upgrade fbthrift-compiler   # update just the thrift compiler
 
+Watchman is now provided by Homebrew core. If you installed this tap's
+`2020.08.17.00` release, switch to the maintained package with:
+
+    brew update
+    brew reinstall homebrew/core/watchman
+
+`brew upgrade watchman` alone leaves the old release installed.
+
+The `idb`, `idb-cli`, and `idb-companion` formulae remain available in this tap.
+They do not depend on Watchman. Only users who separately installed this tap's
+Watchman formula need to migrate it.
+
 
 Swift packages
 --------------
