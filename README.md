@@ -8,7 +8,7 @@ Setup
 -----
 
 Using these formulae requires Homebrew, which in turn requires Xcode. If you
-have not yet installed Homebrew, a quick summary is at the end of this
+have not yet installed Homebrew, see the appendix at the end of this
 document.
 
 Once homebrew is installed, simply run:
@@ -86,7 +86,7 @@ Please file bug reports and feature requests as GitHub issues against the indivi
 To do development on these formulae, first fork the repository on GitHub. Add
 your fork as a remote to your local clone:
 
-    cd $(brew --prefix)/Library/Taps/meta/homebrew-fb
+    cd "$(brew --repository meta/fb)"
     git remote add me git@github.com:YOUR_GITHUB_USERNAME/homebrew-fb.git
     git fetch me
 
@@ -103,21 +103,9 @@ We follow Homebrew's [standard coding style][style].
 Appendix: overview of installing Homebrew
 -----------------------------------------
 
-The Homebrew developers suggest installing Homebrew at `/usr/local` to maximize
-compatibility with existing software. To do so, follow the instructions on
-[their website][brew].
-
-This author prefers `/opt/homebrew`, finding that it works well enough in
-practice and keeps a cleaner separation between other software which might use
-`/usr/local`. To install at `/opt/homebrew`, you can use:
-
-    sudo mkdir /opt/homebrew
-    sudo chown `whoami` /opt/homebrew
-    curl -sSLf -o homebrew-installer https://raw.githubusercontent.com/Homebrew/install/master/install
-    perl -pi -e s,/usr/local,/opt/homebrew, homebrew-installer
-    ruby homebrew-installer
-    rm homebrew-installer
-    echo '$PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"' >> ~/.bashrc
+To install Homebrew, follow the instructions on [Homebrew's website][brew] or
+in its [installation documentation][installation]. The installer picks the
+default location for your platform.
 
 
 References
@@ -125,6 +113,7 @@ References
 `brew help`, `man brew`, or the Homebrew [documentation][].
 
 [brew]: http://brew.sh/
+[installation]: https://docs.brew.sh/Installation
 [idb]: https://github.com/facebook/idb
 [cla]: https://code.facebook.com/cla
 [style]: https://github.com/Homebrew/homebrew/blob/master/share/doc/homebrew/Formula-Cookbook.md
